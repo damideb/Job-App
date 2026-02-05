@@ -10,9 +10,8 @@ import { useError } from "../../hooks/error";
 import useGlobalContext from "../../hooks/globalContext";
 
 export default function DashboardLayout() {
-  const { dispatch, loading, setLoading } = useGlobalContext()
-
-  const {setError} = useError()
+  const { dispatch, loading, setLoading } = useGlobalContext();
+  const { setError } = useError();
 
   useEffect(() => {
     const getUser = async function () {
@@ -28,12 +27,10 @@ export default function DashboardLayout() {
       } catch (err) {
         const error = err as AxiosError;
         if (!error.response) {
-          // the error object does not contain a response when there is a network failure
           toast.error(
             "Network Error: Please check your internet connection and refresh."
           );
         }
-
         setError(`${error.message}. Please, dismiss to reload the app `);
       } finally {
         setLoading(false);
@@ -47,17 +44,22 @@ export default function DashboardLayout() {
       {loading ? (
         <Loader />
       ) : (
-        <div className=" flex flex-col gap-5 ">
-          <div className=" h-[100px]">
-            <Header />
-          </div>
+        <div className="flex flex-col min-h-screen bg-neutral-50">
+          {/* Fixed Header */}
+          <Header />
 
-          <section className=" flex justify-between">
+          {/* Main Content */}
+          <div className="flex flex-1 pt-20">
+            {/* Sidebar */}
             <Sidebar />
-            <main className="md:w-[80%] w-full">
-              <Outlet />
+
+            {/* Main Content Area */}
+            <main className="flex-1 md:ml-72">
+              <div className="p-4 md:p-8">
+                <Outlet />
+              </div>
             </main>
-          </section>
+          </div>
         </div>
       )}
     </>

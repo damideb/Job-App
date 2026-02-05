@@ -7,16 +7,16 @@ import { AuthContextProvider } from "../types/types";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
 import Logo from "../components/Logo";
+import { FiMail, FiLock, FiArrowRight } from "react-icons/fi";
 
 interface ErrorResponseData {
   msg: string;
 }
+
 export default function Login() {
   const { dispatch } = useContext(AuthContext) as AuthContextProvider;
-
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-
   const Navigate = useNavigate();
 
   const login = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -43,7 +43,6 @@ export default function Login() {
 
         localStorage.setItem("token", token);
       }
-      // console.log(token);
     } catch (err) {
       const error = err as AxiosError<ErrorResponseData>;
       if (!error.response) {
@@ -74,67 +73,101 @@ export default function Login() {
   };
 
   return (
-    <div className="flex flex-col-reverse h-screen sm:flex-row justify-between">
-      <div className="px-5 bg-[#a8dadc49] py-5 h-[70%] sm:h-auto sm:py-3 flex flex-col gap-5 sm:w-[45%] md:w-[35%] justify-center">
-        <div className=" text-center w-fit mx-auto sm:my-5">
-          <Logo />
-        </div>
-        <h1 className=" text-xl md:text-3xl text-center  font-openSans sm:mb-5 ">
-          Log in to your account
-        </h1>
-        <form onSubmit={login} className="space-y-10 font-circular">
-          <div className={`input-container flex flex-col gap-2`}>
-            <input
-              type="text"
-              id="emailAddress"
-              autoComplete="off"
-              value={formData.email}
-              name="email"
-              onChange={handleInput}
-              placeholder=" "
-              required
-              className="outline-none p-3 bg-[#f1faee] rounded border border-black"
-            />
-            <label htmlFor="emailAddress" className="floating-label">
-              <span className="px-2">Enter your email</span>
-            </label>
-          </div>
-          <div className={`input-container flex flex-col gap-2`}>
-            <input
-              type="password"
-              id="new-password"
-              autoComplete="off"
-              name="password"
-              onChange={handleInput}
-              placeholder=" "
-              value={formData.password}
-              required
-              className="p-3 bg-[#f1faee] rounded"
-            />
-            <label htmlFor="new-password" className="floating-label">
-              Password
-            </label>
+    <div className="flex h-screen">
+      {/* Left Side - Form */}
+      <div className="w-full md:w-1/2 flex flex-col justify-center px-6 sm:px-12 py-8 bg-white">
+        <div className="w-full max-w-sm">
+          {/* Header */}
+          <div className="mb-8">
+            <div className="mb-6">
+              <Logo />
+            </div>
+            <h1 className="text-3xl font-bold text-neutral-900 mb-2">
+              Welcome back
+            </h1>
+            <p className="text-neutral-600">
+              Log in to your account to continue tracking your job search
+            </p>
           </div>
 
-          <button
-            disabled={isLoggedIn}
-            className="bg-[#1D3557] w-full text-white p-3"
-          >
-            {isLoggedIn ? "Logging In ..." : "Log in"}
-          </button>
-        </form>
-        <p className="text-center text-sm">
-          Don't have an account?{" "}
-          <span className="text-[#1D3557] font-semibold">
-            <Link to="/register">Sign up</Link>
-          </span>
-        </p>
+          {/* Form */}
+          <form onSubmit={login} className="space-y-6 mb-8">
+            {/* Email Input */}
+            <div className="relative">
+              <div className="absolute left-4 top-4 text-neutral-400">
+                <FiMail size={20} />
+              </div>
+              <input
+                type="email"
+                id="email"
+                autoComplete="email"
+                value={formData.email}
+                name="email"
+                onChange={handleInput}
+                placeholder="you@example.com"
+                required
+                className="w-full pl-12 pr-4 py-3 border border-neutral-300 rounded-lg bg-white text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+            </div>
+
+            {/* Password Input */}
+            <div className="relative">
+              <div className="absolute left-4 top-4 text-neutral-400">
+                <FiLock size={20} />
+              </div>
+              <input
+                type="password"
+                id="password"
+                autoComplete="current-password"
+                name="password"
+                onChange={handleInput}
+                value={formData.password}
+                placeholder="••••••••"
+                required
+                className="w-full pl-12 pr-4 py-3 border border-neutral-300 rounded-lg bg-white text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+            </div>
+
+            {/* Remember me & Forgot password */}
+            <div className="flex items-center justify-between text-sm">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" className="w-4 h-4 rounded border-neutral-300" />
+                <span className="text-neutral-600">Remember me</span>
+              </label>
+              <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
+                Forgot password?
+              </a>
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isLoggedIn}
+              className="btn-primary w-full py-3 flex items-center justify-center gap-2 font-medium"
+            >
+              {isLoggedIn ? "Logging in..." : "Log in"}
+              {!isLoggedIn && <FiArrowRight size={18} />}
+            </button>
+          </form>
+
+          {/* Sign up link */}
+          <p className="text-center text-neutral-600">
+            Don't have an account?{" "}
+            <Link to="/register" className="text-blue-600 hover:text-blue-700 font-semibold">
+              Sign up free
+            </Link>
+          </p>
+        </div>
       </div>
-      <img
-        src={image}
-        alt="illustration"
-        className="sm:h-full h-[200px]   object-cover sm:w-[55%] md:w-[65%]"
-      />
+
+      {/* Right Side - Illustration */}
+      <div className="hidden md:flex md:w-1/2 bg-gradient-to-br from-blue-50 to-indigo-50 items-center justify-center p-12">
+        <img
+          src={image}
+          alt="Job tracking illustration"
+          className="max-w-full h-auto"
+        />
+      </div>
     </div>
   );
 }

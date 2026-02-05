@@ -3,6 +3,8 @@ import { AuthBase } from "../../api/authBase";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
 import useGlobalContext from "../../hooks/globalContext";
+import { FiUser, FiMail, FiMapPin, FiSave } from "react-icons/fi";
+
 export default function Profile() {
   const { state, dispatch } = useGlobalContext();
 
@@ -30,7 +32,7 @@ export default function Profile() {
       setUpdating(true);
       const response = await AuthBase.patch("/user/update", profile);
       const data = response.data;
-      // console.log(data)
+      
       if (response.status === 200) {
         toast.success("Profile updated successfully!");
         dispatch({
@@ -44,84 +46,143 @@ export default function Profile() {
         toast.error(
           "Network Error: Please check your internet connection and refresh."
         );
+      } else {
+        toast.error("Failed to update profile. Please try again");
       }
-
-      toast.error("Failed to update profile!. Please try again");
       console.error(error);
     } finally {
       setUpdating(false);
     }
   };
+
   return (
-    <div className=" bg-white w-[90%] mx-auto   rounded-lg h-fit px-5 py-10 sm:p-5">
-      <h2 className=" text-4xl text-center py-5 font-openSans">Edit Profile</h2>
-      {/* Form for adding job */}
-
-      <section className=" font-DMSans py-5 gap-y-5 grid sm:grid-cols-2 gap-3">
-        <div>
-          <label htmlFor="name" className="block w-full my-2 font-circular">
-            Username
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={profile.name}
-            onChange={handleInputChange}
-            required
-            className=" w-full bg-primary px-5 py-2 rounded outline-none border"
-          />
+    <main className="w-full max-w-4xl mx-auto px-4 pt-24 pb-12">
+      <div className="card">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-neutral-900 mb-2">
+            Profile Settings
+          </h1>
+          <p className="text-neutral-600">
+            Update your profile information to keep your account current
+          </p>
         </div>
 
-        {/* <div>
-          <label htmlFor="LastName" className="block w-full my-2 font-circular">
-            Last Name
-          </label>
-          <input
-            className=" w-full bg-primary px-10 py-2 rounded outline-none border"
-            type="text"
-            id="LastName"
-            name="LastName"
-            required
-          />
-        </div> */}
-
-        <div>
-          <label className="block w-full my-2 font-circular" htmlFor="location">
-            Location
-          </label>
-          <input
-            className=" w-full bg-primary px-5 py-2 rounded outline-none border"
-            type="text"
-            id="location"
-            name="location"
-            onChange={handleInputChange}
-            value={profile.location}
-            required
-          />
+        {/* Avatar Section */}
+        <div className="mb-8 pb-8 border-b border-neutral-200">
+          <div className="flex items-center gap-6">
+            <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-400 rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-md">
+              {profile.name?.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <h2 className="text-xl font-semibold text-neutral-900">
+                {profile.name}
+              </h2>
+              <p className="text-neutral-600">{profile.email}</p>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <label className="block w-full my-2 font-circular" htmlFor="email">
-            Email
-          </label>
-          <input
-            className=" w-full bg-primary px-5 py-2 rounded outline-none border"
-            type="text"
-            id="email"
-            onChange={handleInputChange}
-            name="email"
-            value={profile.email}
-            required
-          />
+        {/* Form */}
+        <form className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Name */}
+            <div className="md:col-span-1">
+              <label htmlFor="name" className="block text-sm font-semibold text-neutral-700 mb-2">
+                Full Name
+              </label>
+              <div className="relative">
+                <div className="absolute left-4 top-4 text-neutral-400">
+                  <FiUser size={20} />
+                </div>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={profile.name}
+                  onChange={handleInputChange}
+                  required
+                  className="w-full pl-12 pr-4 py-3 border border-neutral-300 rounded-lg bg-white text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                />
+              </div>
+            </div>
+
+            {/* Location */}
+            <div className="md:col-span-1">
+              <label htmlFor="location" className="block text-sm font-semibold text-neutral-700 mb-2">
+                Location
+              </label>
+              <div className="relative">
+                <div className="absolute left-4 top-4 text-neutral-400">
+                  <FiMapPin size={20} />
+                </div>
+                <input
+                  type="text"
+                  id="location"
+                  name="location"
+                  onChange={handleInputChange}
+                  value={profile.location || ""}
+                  placeholder="e.g. San Francisco, CA"
+                  className="w-full pl-12 pr-4 py-3 border border-neutral-300 rounded-lg bg-white text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                />
+              </div>
+            </div>
+
+            {/* Email - Full Width */}
+            <div className="md:col-span-2">
+              <label htmlFor="email" className="block text-sm font-semibold text-neutral-700 mb-2">
+                Email Address
+              </label>
+              <div className="relative">
+                <div className="absolute left-4 top-4 text-neutral-400">
+                  <FiMail size={20} />
+                </div>
+                <input
+                  type="email"
+                  id="email"
+                  onChange={handleInputChange}
+                  name="email"
+                  value={profile.email}
+                  required
+                  className="w-full pl-12 pr-4 py-3 border border-neutral-300 rounded-lg bg-white text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                />
+              </div>
+              <p className="text-sm text-neutral-500 mt-2">
+                This email is associated with your account
+              </p>
+            </div>
+          </div>
+
+          {/* Save Button */}
+          <div className="flex gap-4 pt-6 border-t border-neutral-200">
+            <button
+              type="button"
+              onClick={updateProfile}
+              disabled={updating}
+              className="btn-primary flex items-center justify-center gap-2 px-8 py-3 disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {updating ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <FiSave size={18} />
+                  Save Changes
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+
+        {/* Info Box */}
+        <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <p className="text-sm text-blue-800">
+            <strong>Note:</strong> Your profile information helps employers and recruiters better understand your qualifications. Keep it up to date!
+          </p>
         </div>
-      </section>
-      <button
-        onClick={updateProfile}
-        className=" flex justify-center bg-blue text-white p-3 text-xl font-openSans w-full sm:w-[70%] mx-auto mt-7 "
-      >
-        {updating ? "Updating" : "Submit"}
-      </button>
-    </div>
+      </div>
+    </main>
   );
 }
