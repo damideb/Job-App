@@ -44,22 +44,19 @@ export default function DashboardLayout() {
       {loading ? (
         <Loader />
       ) : (
-        <div className="flex flex-col min-h-screen bg-neutral-50">
+        <div className="flex min-h-screen bg-neutral-50">
           {/* Fixed Header */}
           <Header />
 
-          {/* Main Content */}
-          <div className="flex flex-1 pt-20">
-            {/* Sidebar */}
-            <Sidebar />
+          {/* Sidebar */}
+          <Sidebar />
 
-            {/* Main Content Area */}
-            <main className="flex-1 md:ml-72">
-              <div className="p-4 md:p-8">
-                <Outlet />
-              </div>
-            </main>
-          </div>
+          {/* Main Content Area */}
+          <main className="flex-1 w-full md:ml-72">
+            <div className="pt-24 px-4 md:px-8 pb-8">
+              <Outlet />
+            </div>
+          </main>
         </div>
       )}
     </>
